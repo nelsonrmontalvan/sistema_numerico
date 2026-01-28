@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistemas Numéricos - Arquitectura de Computadoras</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        .monospace {
+            font-family: 'Roboto Mono', monospace;
+        }
+        .binary-bg {
+            background-image: radial-gradient(#1e40af 0.5px, transparent 0.5px);
+            background-size: 20px 20px;
+        }
+        .gradient-bg {
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+        }
+        .card-hover:hover {
+            transform: translateY(-5px);
+            transition: transform 0.3s ease;
+        }
+        .conversion-step {
+            opacity: 0;
+            animation: fadeIn 0.5s forwards;
+        }
+        @keyframes fadeIn {
+            to { opacity: 1; }
+        }
+        .highlight {
+            background-color: #ffd70033;
+            border-left: 4px solid #ffd700;
+        }
+        .footer-seal {
+            position: relative;
+            background: linear-gradient(45deg, #1e3c72, #2a5298);
+            border: 2px solid #ffd700;
+            box-shadow: 0 0 15px rgba(255, 215, 0, 0.3);
+        }
+        .footer-seal::before {
+            content: '';
+            position: absolute;
+            top: -5px;
+            left: -5px;
+            right: -5px;
+            bottom: -5px;
+            background: linear-gradient(45deg, transparent, rgba(255, 215, 0, 0.1), transparent);
+            z-index: -1;
+            border-radius: 8px;
+        }
+        .pulse-animation {
+            animation: pulse 2s infinite;
+        }
+        @keyframes pulse {
+            0% { opacity: 0.8; }
+            50% { opacity: 1; }
+            100% { opacity: 0.8; }
+        }
+    </style>
+</head>
+<body class="bg-gray-900 text-gray-100">
+    <!-- Header -->
+    <header class="gradient-bg shadow-xl">
+        <div class="container mx-auto px-4 py-6">
+            <h1 class="text-3xl md:text-4xl font-bold text-center mb-2">
+                <i class="fas fa-calculator mr-3"></i>Sistemas Numéricos
+            </h1>
+            <p class="text-center text-gray-200 text-lg">
+                Arquitectura de Computadoras - Binario, Decimal y Hexadecimal
+            </p>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <main class="container mx-auto px-4 py-8">
+        <!-- Navigation Tabs -->
+        <div class="flex flex-wrap justify-center mb-8">
+            <button id="tab-teoria" class="tab-btn active px-6 py-3 bg-blue-700 text-white rounded-t-lg">
+                <i class="fas fa-book mr-2"></i>Teoría
+            </button>
+            <button id="tab-conversor" class="tab-btn px-6 py-3 bg-blue-600 text-white rounded-t-lg">
+                <i class="fas fa-exchange-alt mr-2"></i>Conversor
+            </button>
+            <button id="tab-operaciones" class="tab-btn px-6 py-3 bg-blue-600 text-white rounded-t-lg">
+                <i class="fas fa-calculator mr-2"></i>Operaciones
+            </button>
+            <button id="tab-practica" class="tab-btn px-6 py-3 bg-blue-600 text-white rounded-t-lg">
+                <i class="fas fa-laptop-code mr-2"></i>Práctica
+            </button>
+        </div>
+
+        <!-- Content Sections -->
+        <div id="content-container">
+            <!-- Teoría Section -->
+            <section id="teoria-section" class="content-section">
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+                    <div class="bg-gray-800 p-6 rounded-xl shadow-lg card-hover">
+                        <h3 class="text-xl font-bold text-blue-400 mb-4">
+                            <i class="fas fa-digital-tachograph mr-2"></i>Sistema Binario
+                        </h3>
+                        <p class="mb-3">Base 2. Utiliza solo dos dígitos: <span class="text-green-400 font-bold">0 y 1</span>.</p>
+                        <p class="mb-3">Cada dígito se llama <span class="text-yellow-300">bit</span>.</p>
+                        <div class="bg-gray-900 p-4 rounded-lg monospace mt-4">
+                            <p>Ejemplo: <span class="text-green-400">1011<sub>2</sub></span></p>
+                            <p>= 1×2³ + 0×2² + 1×2¹ + 1×2⁰</p>
+                            <p>= 8 + 0 + 2 + 1 = <span class="text-blue-400">11<sub>10</sub></span></p>
+                        </div>
+                    </div>
+
+                    <div class="bg-gray-800 p-6 rounded-xl shadow-lg card-hover">
+                        <h3 class="text-xl font-bold text-green-400 mb-4">
+                            <i class="fas fa-hashtag mr-2"></i>Sistema Decimal
+                        </h3>
+                        <p class="mb-3">Base 10. Utiliza diez dígitos: <span class="text-blue-400 font-bold">0-9</span>.</p>
+                        <p class="mb-3">Es el sistema que usamos cotidianamente.</p>
+                        <div class="bg-gray-900 p-4 rounded-lg monospace mt-4">
+                            <p>Ejemplo: <span class="text-blue-400">253<sub>10</sub></span></p>
+                            <p>= 2×10² + 5×10¹ + 3×10⁰</p>
+                            <p>= 200 + 50 + 3</p>
+                        </div>
+                    </div>
+
+                    <div class="bg-gray-800 p-6 rounded-xl shadow-lg card-hover">
+                        <h3 class="text-xl font-bold text-red-400 mb-4">
+                            <i class="fas fa-hashtag mr-2"></i>Sistema Hexadecimal
+                        </h3>
+                        <p class="mb-3">Base 16. Dígitos: <span class="text-red-400 font-bold">0-9, A-F</span>.</p>
+                        <p class="mb-3">Cada dígito hexadecimal representa 4 bits.</p>
+                        <div class="bg-gray-900 p-4 rounded-lg monospace mt-4">
+                            <p>Ejemplo: <span class="text-red-400">1F3<sub>16</sub></span></p>
+                            <p>= 1×16² + 15×16¹ + 3×16⁰</p>
+                            <p>= 256 + 240 + 3 = <span class="text-blue-400">499<sub>10</sub></span></p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tabla de Equivalencias -->
+                <div class="bg-gray-800 p-6 rounded-xl shadow-lg mb-8">
+                    <h3 class="text-2xl font-bold mb-6 text-center">
+                        <i class="fas fa-table mr-2"></i>Tabla de Equivalencias
+                    </h3>
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-center">
+                            <thead class="bg-gray-700">
+                                <tr>
+                                    <th class="p-3">Decimal</th>
+                                    <th class="p-3">Binario (4 bits)</th>
+                                    <th class="p-3">Hexadecimal</th>
+                                </tr>
+                            </thead>
+                            <tbody id="equivalencia-table"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Conversor Section -->
+            <section id="conversor-section" class="content-section hidden">
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                    <!-- Panel de Entrada -->
+                    <div class="bg-gray-800 p-6 rounded-xl shadow-lg">
+                        <h3 class="text-2xl font-bold mb-6">
+                            <i class="fas fa-cogs mr-2"></i>Convertir Números
+                        </h3>
+                        
+                        <div class="mb-6">
+                            <label class="block mb-2 text-lg">Número a convertir:</label>
+                            <input type="text" id="input-number" 
+                                   class="w-full p-3 bg-gray-900 border border-blue-500 rounded-lg monospace text-xl"
+                                   placeholder="Ej: 1010, 255, 1AF">
+                        </div>
+
+                        <div class="grid grid-cols-3 gap-4 mb-6">
+                            <div>
+                                <label class="block mb-2">Desde:</label>
+                                <select id="from-base" class="w-full p-3 bg-gray-900 rounded-lg">
+                                    <option value="2">Binario (Base 2)</option>
+                                    <option value="10" selected>Decimal (Base 10)</option>
+                                    <option value="16">Hexadecimal (Base 16)</option>
+                                </select>
+                            </div>
+                            <div class="flex items-center justify-center">
+                                <i class="fas fa-arrow-right text-3xl text-blue-400"></i>
+                            </div>
+                            <div>
+                                <label class="block mb-2">Hacia:</label>
+                                <select id="to-base" class="w-full p-3 bg-gray-900 rounded-lg">
+                                    <option value="2" selected>Binario (Base 2)</option>
+                                    <option value="10">Decimal (Base 10)</option>
+                                    <option value="16">Hexadecimal (Base 16)</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <button id="convert-btn" 
+                                class="w-full py-3 bg-blue-600 hover:bg-blue-700 text-white font-bold rounded-lg transition duration-300">
+                            <i class="fas fa-sync-alt mr-2"></i>Convertir
+                        </button>
+                    </div>
+
+                    <!-- Panel de Resultados y Pasos -->
+                    <div class="bg-gray-800 p-6 rounded-xl shadow-lg">
+                        <h3 class="text-2xl font-bold mb-6">
+                            <i class="fas fa-list-ol mr-2"></i>Resultado y Pasos
+                        </h3>
+                        
+                        <div class="bg-gray-900 p-4 rounded-lg mb-6">
+                            <p class="text-lg mb-2">Resultado:</p>
+                            <div id="resultado" class="text-3xl font-bold monospace text-center py-4">
+                                Esperando conversión...
+                            </div>
+                        </div>
+
+                        <div class="bg-gray-900 p-4 rounded-lg">
+                            <p class="text-lg mb-4">Pasos de la conversión:</p>
+                            <div id="conversion-steps" class="space-y-3">
+                                <div class="p-3 bg-gray-800 rounded conversion-step">
+                                    <i class="fas fa-info-circle mr-2 text-blue-400"></i>
+                                    Ingresa un número y selecciona las bases
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Conversiones Rápidas -->
+                <div class="mt-8 bg-gray-800 p-6 rounded-xl shadow-lg">
+                    <h3 class="text-2xl font-bold mb-6 text-center">
+                        <i class="fas fa-bolt mr-2"></i>Conversiones Rápidas
+                    </h3>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                        <button class="quick-convert py-4 bg-blue-900 hover:bg-blue-800 rounded-lg" 
+                                data-from="10" data-to="2">
+                            Decimal → Binario
+                        </button>
+                        <button class="quick-convert py-4 bg-green-900 hover:bg-green-800 rounded-lg" 
+                                data-from="2" data-to="10">
+                            Binario → Decimal
+                        </button>
+                        <button class="quick-convert py-4 bg-red-900 hover:bg-red-800 rounded-lg" 
+                                data-from="16" data-to="2">
+                            Hexadecimal → Binario
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Operaciones Section -->
+            <section id="operaciones-section" class="content-section hidden">
+                <div class="bg-gray-800 p-6 rounded-xl shadow-lg mb-8">
+                    <h3 class="text-2xl font-bold mb-6">
+                        <i class="fas fa-calculator mr-2"></i>Operaciones Aritméticas
+                    </h3>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
+                        <!-- Operandos -->
+                        <div class="space-y-4">
+                            <div>
+                                <label class="block mb-2">Primer número:</label>
+                                <input type="text" id="num1" 
+                                       class="w-full p-3 bg-gray-900 border border-blue-500 rounded-lg monospace"
+                                       placeholder="Número 1">
+                            </div>
+                            <div>
+                                <label class="block mb-2">Segundo número:</label>
+                                <input type="text" id="num2" 
+                                       class="w-full p-3 bg-gray-900 border border-blue-500 rounded-lg monospace"
+                                       placeholder="Número 2">
+                            </div>
+                            <div>
+                                <label class="block mb-2">Base:</label>
+                                <select id="operation-base" class="w-full p-3 bg-gray-900 rounded-lg">
+                                    <option value="2">Binario (Base 2)</option>
+                                    <option value="10">Decimal (Base 10)</option>
+                                    <option value="16">Hexadecimal (Base 16)</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <!-- Operaciones -->
+                        <div>
+                            <label class="block mb-4 text-lg">Selecciona operación:</label>
+                            <div class="grid grid-cols-2 gap-4">
+                                <button class="operation-btn py-4 bg-blue-600 hover:bg-blue-700 rounded-lg" 
+                                        data-op="+">
+                                    <i class="fas fa-plus mr-2"></i>Suma
+                                </button>
+                                <button class="operation-btn py-4 bg-green-600 hover:bg-green-700 rounded-lg" 
+                                        data-op="-">
+                                    <i class="fas fa-minus mr-2"></i>Resta
+                                </button>
+                                <button class="operation-btn py-4 bg-yellow-600 hover:bg-yellow-700 rounded-lg" 
+                                        data-op="*">
+                                    <i class="fas fa-times mr-2"></i>Multiplicación
+                                </button>
+                                <button class="operation-btn py-4 bg-red-600 hover:bg-red-700 rounded-lg" 
+                                        data-op="/">
+                                    <i class="fas fa-divide mr-2"></i>División
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Resultado de Operación -->
+                    <div class="bg-gray-900 p-6 rounded-lg">
+                        <h4 class="text-xl font-bold mb-4">Resultado de la operación:</h4>
+                        <div id="operation-result" class="text-2xl monospace p-4 bg-gray-800 rounded">
+                            Realiza una operación para ver el resultado
+                        </div>
+                        <div id="operation-steps" class="mt-4 space-y-2"></div>
+                    </div>
+                </div>
+
+                <!-- Tabla de Operaciones Binarias -->
+                <div class="bg-gray-800 p-6 rounded-xl shadow-lg">
+                    <h3 class="text-2xl font-bold mb-6">
+                        <i class="fas fa-table mr-2"></i>Tablas de Verdad
+                    </h3>
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                        <div class="bg-gray-900 p-4 rounded-lg">
+                            <h4 class="font-bold text-lg mb-3 text-center">Suma Binaria</h4>
+                            <table class="w-full text-center">
+                                <tr><th>A</th><th>B</th><th>Suma</th><th>Acarreo</th></tr>
+                                <tr><td>0</td><td>0</td><td>0</td><td>0</td></tr>
+                                <tr><td>0</td><td>1</td><td>1</td><td>0</td></tr>
+                                <tr><td>1</td><td>0</td><td>1</td><td>0</td></tr>
+                                <tr><td>1</td><td>1</td><td>0</td><td>1</td></tr>
+                            </table>
+                        </div>
+                        <!-- Otras tablas similares para resta, multiplicación, etc. -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- Práctica Section -->
+            <section id="practica-section" class="content-section hidden">
+                <div class="bg-gray-800 p-6 rounded-xl shadow-lg">
+                    <h3 class="text-2xl font-bold mb-6">
+                        <i class="fas fa-brain mr-2"></i>Ejercicios de Práctica
+                    </h3>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                        <!-- Generador de Ejercicios -->
+                        <div>
+                            <h4 class="text-xl font-bold mb-4">Generar Ejercicio</h4>
+                            <div class="space-y-4 mb-6">
+                                <button id="gen-conversion" class="w-full p-4 bg-blue-700 hover:bg-blue-600 rounded-lg">
+                                    Conversión Aleatoria
+                                </button>
+                                <button id="gen-operation" class="w-full p-4 bg-green-700 hover:bg-green-600 rounded-lg">
+                                    Operación Aleatoria
+                                </button>
+                                <button id="gen-bits" class="w-full p-4 bg-purple-700 hover:bg-purple-600 rounded-lg">
+                                    Manejo de Bits
+                                </button>
+                            </div>
+
+                            <div id="exercise-display" class="bg-gray-900 p-6 rounded-lg">
+                                <p class="text-lg mb-4" id="exercise-text">Presiona un botón para generar un ejercicio</p>
+                                <div id="exercise-answer" class="hidden">
+                                    <input type="text" id="user-answer" 
+                                           class="w-full p-3 bg-gray-800 rounded-lg mb-4" 
+                                           placeholder="Tu respuesta...">
+                                    <button id="check-answer" class="w-full p-3 bg-blue-600 rounded-lg">
+                                        Verificar Respuesta
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Estadísticas -->
+                        <div>
+                            <h4 class="text-xl font-bold mb-4">Tu Progreso</h4>
+                            <div class="bg-gray-900 p-6 rounded-lg mb-6">
+                                <div class="flex justify-between mb-4">
+                                    <span>Ejercicios completados:</span>
+                                    <span id="completed-exercises">0</span>
+                                </div>
+                                <div class="flex justify-between mb-4">
+                                    <span>Respuestas correctas:</span>
+                                    <span id="correct-answers">0</span>
+                                </div>
+                                <div class="w-full bg-gray-700 rounded-full h-4">
+                                    <div id="progress-bar" class="bg-green-500 h-4 rounded-full" style="width: 0%"></div>
+                                </div>
+                            </div>
+
+                            <!-- Calculadora Simple -->
+                            <div class="bg-gray-900 p-4 rounded-lg">
+                                <h4 class="font-bold mb-3">Calculadora Binaria Rápida</h4>
+                                <div class="grid grid-cols-4 gap-2 mb-4">
+                                    <button class="calc-btn p-3 bg-gray-800 hover:bg-gray-700 rounded">1</button>
+                                    <button class="calc-btn p-3 bg-gray-800 hover:bg-gray-700 rounded">0</button>
+                                    <button class="calc-btn p-3 bg-blue-800 hover:bg-blue-700 rounded">+</button>
+                                    <button class="calc-btn p-3 bg-blue-800 hover:bg-blue-700 rounded">-</button>
+                                </div>
+                                <div class="p-3 bg-gray-800 rounded monospace" id="calc-display">0</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Footer Mejorado -->
+    <footer class="mt-16 py-8 text-center border-t-2 border-blue-800 bg-gradient-to-b from-gray-900 to-black">
+        <!-- Sello Exclusivo -->
+        <div class="max-w-md mx-auto mb-8">
+            <div class="footer-seal rounded-xl p-6 mx-4 transform rotate-2">
+                <div class="absolute -top-3 left-1/2 transform -translate-x-1/2">
+                    <i class="fas fa-crown text-yellow-400 text-2xl"></i>
+                </div>
+                <h3 class="text-xl font-bold text-white mb-2 pulse-animation">
+                    <i class="fas fa-graduation-cap mr-2"></i>Material Exclusivo
+                </h3>
+                <p class="text-yellow-300 font-semibold text-lg">Clase de Arquitectura de Software</p>
+                <p class="text-gray-300 mt-1">Uso exclusivo académico</p>
+            </div>
+        </div>
+
+        <!-- Información del Profesor -->
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 items-center mb-8">
+                <!-- Logo Institucional -->
+                <div class="text-center md:text-left">
+                    <div class="inline-flex items-center space-x-3">
+                        <div class="w-12 h-12 bg-blue-700 rounded-full flex items-center justify-center">
+                            <i class="fas fa-laptop-code text-2xl text-white"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-white">Arquitectura de Computadoras</h4>
+                            <p class="text-gray-400 text-sm">Unidad de Sistemas Numéricos</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Información Principal -->
+                <div class="text-center border-l border-r border-gray-800 px-8 py-4">
+                    <h2 class="text-2xl font-bold text-white mb-2">
+                        <i class="fas fa-chalkboard-teacher mr-2"></i>Ing. Nelson Rodríguez M.
+                    </h2>
+                    <p class="text-gray-300 mb-1">Profesor Titular</p>
+                    <p class="text-blue-400 font-semibold">Especialista en Arquitectura de Software</p>
+                    <div class="mt-3 flex justify-center space-x-4">
+                        <span class="px-3 py-1 bg-blue-900 rounded-full text-sm">
+                            <i class="fas fa-calendar-alt mr-1"></i>2026
+                        </span>
+                        <span class="px-3 py-1 bg-green-900 rounded-full text-sm">
+                            <i class="fas fa-code mr-1"></i>HTML/CSS/JS
+                        </span>
+                        <span class="px-3 py-1 bg-purple-900 rounded-full text-sm">
+                            <i class="fas fa-brain mr-1"></i>Lógica Digital
+                        </span>
+                    </div>
+                </div>
+
+                <!-- Información de Contacto -->
+                <div class="text-center md:text-right">
+                    <div class="space-y-2">
+                        <p class="text-gray-300">
+                            <i class="fas fa-book-open mr-2"></i>Material Didáctico Exclusivo
+                        </p>
+                        <p class="text-gray-300">
+                            <i class="fas fa-users mr-2"></i>Para uso en clase
+                        </p>
+                        <p class="text-gray-300">
+                            <i class="fas fa-shield-alt mr-2"></i>Propiedad Intelectual Protegida
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Línea Divisora -->
+            <div class="border-t border-gray-800 my-6"></div>
+
+            <!-- Mensaje Final -->
+            <div class="text-center">
+                <p class="text-2xl font-bold text-white mb-3">
+                    <i class="fas fa-laptop-code mr-2"></i>Exclusivo para clase de Arquitectura de Software
+                </p>
+                <p class="text-xl text-gray-300">
+                    Ing. Nelson Rodríguez M. | <span class="text-yellow-400">© 2026</span>
+                </p>
+                <p class="text-gray-500 mt-4 text-sm">
+                    Esta herramienta educativa fue desarrollada específicamente para facilitar el aprendizaje 
+                    de sistemas numéricos en arquitectura de computadoras. Prohibida su reproducción sin autorización.
+                </p>
+                
+                <!-- Nota Legal -->
+                <div class="mt-6 pt-4 border-t border-gray-800">
+                    <p class="text-xs text-gray-600">
+                        <i class="fas fa-exclamation-circle mr-1"></i>
+                        Este material es propiedad intelectual del Ing. Nelson Rodríguez M. 
+                        y está destinado exclusivamente para fines educativos en el marco 
+                        de la asignatura Arquitectura de Software. Versión 1.0 - 2026
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Efecto binario decorativo -->
+        <div class="mt-8 overflow-hidden h-8">
+            <div class="monospace text-green-400 text-sm whitespace-nowrap animate-marquee">
+                01000101 01111000 01100011 01101100 01110101 01110011 01101001 01110110 01101111 
+                00100000 01000001 01110010 01110001 01110101 01101001 01110100 01100101 01100011 
+                01110100 01110101 01110010 01100001 00100000 01100100 01100101 00100000 01010011 
+                01101111 01100110 01110100 01110111 01100001 01110010 01100101 00100000 00101101 
+                00100000 01001001 01101110 01100111 00101110 00100000 01001110 01100101 01101100 
+                01110011 01101111 01101110 00100000 01010010 01101111 01100100 01110010 01101001 
+                01100111 01110101 01100101 01111010 00100000 01001101 00101110 00100000 00101101 
+                00100000 00110010 00110000 00110010 00110110
+            </div>
+        </div>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+</html>
